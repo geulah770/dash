@@ -14,6 +14,7 @@
     --fg: #e8eeea;
     --muted: #9aa9a1;
     --line: #2a3631;
+    --card-line: #8ea397;
     --accent: #4fc29b;
     --accent-soft: #1d3a2f;
     --font-body: "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
@@ -21,7 +22,7 @@
   }
   :root[data-theme="light"] {
     --bg: #f5f6f4; --surface: #ffffff; --fg: #17201c; --muted: #5d6b64;
-    --line: #dfe4e0; --accent: #0f6b4f; --accent-soft: #e3f1ec; color-scheme: light;
+    --line: #dfe4e0; --card-line: #b9c4bd; --accent: #0f6b4f; --accent-soft: #e3f1ec; color-scheme: light;
   }
   * { box-sizing: border-box; }
   body {
@@ -48,7 +49,7 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
   a.card {
     display: flex; flex-direction: column; gap: 6px; min-width: 0;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--card-line); border-radius: 10px;
     padding: 12px 14px; color: inherit; text-decoration: none;
     transition: border-color .15s, transform .15s;
   }

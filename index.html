@@ -75,7 +75,7 @@
   .name { font-weight: 700; font-size: 1rem; overflow-wrap: anywhere; }
   .meta { color: var(--card-meta); font-size: 0.8rem; line-height: 1.4; overflow-wrap: anywhere; }
   .host { direction: ltr; text-align: center; unicode-bidi: plaintext; }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; }
+  .row { display: flex; justify-content: center; margin-top: auto; padding-top: 4px; }
   .pill { background: var(--card-pill); color: var(--card-fg); border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; font-weight: 500; }
   .open {
     background: var(--card-accent); color: var(--card-btn-fg); font-weight: 700; font-size: 0.85rem;
@@ -101,24 +101,9 @@
   <header>
     <h1>הדשבורדים שלי</h1>
     <p class="sub">כל הדשבורדים שנבנו, במקום אחד.</p>
-    <div class="tools">
-      <input id="q" type="search" placeholder="חיפוש דשבורד" aria-label="חיפוש דשבורד">
-      <span class="count" id="count"></span>
-    </div>
   </header>
 
-  <section>
-    <h2>דשבורדים ב-Vercel</h2>
-    <p class="note">דשבורדים חיים שפורסמו ב-Vercel. הכניסה בהתחברות עם Google.</p>
-    <div class="grid" id="sites"></div>
-  </section>
-
-  <section>
-    <h2>דפים ב-Claude</h2>
-    <p class="note">דפים שנבנו בשיחות. ממוינים לפי עדכון אחרון.</p>
-    <div class="grid" id="pages"></div>
-  </section>
-  <p class="empty" id="none" hidden>לא נמצא דשבורד שמתאים לחיפוש.</p>
+  <div class="grid" id="all"></div>
 </main>
 
 <script>
@@ -136,28 +121,19 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  function card(href, name, line, tag) {
+  function card(href, name, line) {
     return '<a class="card" href="' + esc(href) + '" target="_blank" rel="noopener">' +
       '<span class="name">' + esc(name) + '</span>' + line +
-      '<span class="row"><span class="pill">' + esc(tag) + '</span><span class="open">פתיחה</span></span></a>';
+      '<span class="row"><span class="open">פתיחה</span></span></a>';
   }
 
-  function render() {
-    var q = document.getElementById("q").value.trim().toLowerCase();
-    var s = sites.filter(function (x) { return (x.name + " " + x.host + " " + x.hint).toLowerCase().indexOf(q) > -1; });
-    var p = pages.filter(function (x) { return x.name.toLowerCase().indexOf(q) > -1; });
-    document.getElementById("sites").innerHTML = s.map(function (x) {
-      var line = (x.hint ? '<span class="meta">' + esc(x.hint) + '</span>' : '') + '<span class="meta host">' + esc(x.host) + '</span>';
-      return card("https://" + x.host, x.name, line, "Vercel");
-    }).join("");
-    document.getElementById("pages").innerHTML = p.map(function (x) {
-      return card(x.url, x.name, '<span class="meta">עודכן ב-' + esc(x.date) + '</span>', "Claude");
-    }).join("");
-    document.getElementById("count").textContent = (s.length + p.length) + " דשבורדים";
-    document.getElementById("none").hidden = (s.length + p.length) > 0;
-  }
-  document.getElementById("q").addEventListener("input", render);
-  render();
+  var html = sites.map(function (x) {
+    var line = (x.hint ? '<span class="meta">' + esc(x.hint) + '</span>' : '') + '<span class="meta host">' + esc(x.host) + '</span>';
+    return card("https://" + x.host, x.name, line);
+  }).concat(pages.map(function (x) {
+    return card(x.url, x.name, '<span class="meta">עודכן ב-' + esc(x.date) + '</span>');
+  }));
+  document.getElementById("all").innerHTML = html.join("");
 </script>
 
 </body>

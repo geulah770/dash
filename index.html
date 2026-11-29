@@ -46,7 +46,8 @@
   section { display: flex; flex-direction: column; gap: 14px; }
   h2 { font-size: 1.15rem; font-weight: 700; margin: 0; }
   .note { color: var(--muted); font-size: 0.9rem; margin: 0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .grid > a.card { flex: 0 1 230px; }
   a.card {
     display: flex; flex-direction: column; gap: 6px; min-width: 0;
     background: var(--surface); border: 1px solid var(--card-line); border-radius: 10px;
@@ -64,7 +65,8 @@
   @media (max-width: 600px) {
     body { padding-block: 24px 40px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
     main { gap: 28px; }
-    .grid { grid-template-columns: 1fr; gap: 8px; }
+    .grid { gap: 8px; }
+    .grid > a.card { flex: 1 1 100%; }
     a.card { padding: 12px 14px; min-height: 44px; }
     input[type="search"] { flex-basis: 100%; max-width: none; font-size: 16px; }
     .row { padding-top: 4px; }
